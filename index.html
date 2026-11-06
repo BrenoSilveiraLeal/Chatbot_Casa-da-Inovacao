@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'none'" />
+  <title>Casa da Inovação | Comunicados</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-icon">CI</div><div><strong>CASA DA<br>INOVAÇÃO</strong><span>Painel de comunicação</span></div></div>
+      <div class="menu-label">ESPAÇO DE TRABALHO</div>
+      <nav aria-label="Navegação principal">
+        <a href="#inicio" class="nav-item active"><span>◫</span> Visão geral</a>
+        <a href="#contatos" class="nav-item"><span>♙</span> Destinatários</a>
+        <a href="#mensagem" class="nav-item"><span>✉</span> Comunicado</a>
+        <a href="#privacidade" class="nav-item"><span>♧</span> Privacidade</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="safe-dot"></div><div><strong>Modo manual e privado</strong><small>Sem conexão automática, sem histórico</small></div></div>
+    </aside>
+    <main class="main" id="inicio">
+      <header class="topbar"><div><div class="breadcrumb">Painel / <span>Comunicação</span></div><h1>Central de comunicados<span class="title-dot">.</span></h1><p>Organize avisos do curso sem automação de disparos.</p></div><div class="top-status"><span class="status-dot"></span> Versão de portfólio · Offline</div></header>
+      <section class="hero"><div><div class="eyebrow">COMUNICAÇÃO RESPONSÁVEL</div><h2>Mais organização.<br><em>Menos riscos.</em></h2><p>Prepare mensagens, selecione destinatários com autorização e abra cada conversa manualmente no WhatsApp.</p><a class="hero-link" href="#contatos">Começar a organizar <span>→</span></a></div><div class="hero-art" aria-hidden="true"><div class="orb one"></div><div class="orb two"></div><div class="mock-card"><div class="mock-head"><span class="mock-avatar">✓</span><span><b>Comunicado pronto</b><small>Revisão antes do envio</small></span></div><div class="mock-line long"></div><div class="mock-line medium"></div><div class="mock-line short"></div><div class="mock-foot">Envio manual <b>↗</b></div></div></div></section>
+      <section class="stats" aria-label="Resumo"><div class="stat"><span>Destinatários na sessão</span><strong id="totalCount">0</strong><small>Não são salvos no computador</small></div><div class="stat"><span>Com autorização confirmada</span><strong id="consentCount">0</strong><small>Controle apenas nesta sessão</small></div><div class="stat"><span>Envios automáticos</span><strong>0</strong><small>Recurso intencionalmente desativado</small></div></section>
+      <div class="section-head"><div><span class="overline">ETAPA 01</span><h2 id="contatos">Destinatários</h2><p>Insira somente contatos que concordaram em receber comunicados.</p></div><button class="btn btn-quiet" id="clearAll" type="button">Limpar toda a sessão</button></div>
+      <section class="panel"><div class="panel-title"><div><h3>Adicionar contato temporário</h3><p>Os dados ficam apenas na memória da aba enquanto ela estiver aberta.</p></div><span class="pill">Não persistente</span></div>
+        <form id="contactForm" class="contact-form" autocomplete="off"><label>Nome ou identificação<input id="name" name="contactName" type="text" placeholder="Ex.: Responsável pela turma A" maxlength="80" required autocomplete="off" /></label><label>Telefone com DDD<input id="phone" name="contactPhone" type="tel" inputmode="tel" placeholder="Ex.: 21999999999" maxlength="24" required autocomplete="off" /></label><label class="consent-check"><input id="consent" type="checkbox" required /><span>Confirmo que este contato autorizou o recebimento de mensagens.</span></label><button class="btn btn-primary" type="submit">+ Adicionar</button></form>
+        <div class="import-row"><label for="csvFile" class="btn btn-outline">Importar CSV temporário</label><input id="csvFile" type="file" accept=".csv,text/csv" hidden /><span>Colunas: <code>nome,telefone,autorizado</code> (valor <code>sim</code>). Não é enviado a servidores.</span></div><p id="notice" role="status" aria-live="polite" class="notice"></p>
+        <div class="table-wrap"><table><thead><tr><th>CONTATO</th><th>TELEFONE</th><th>AUTORIZAÇÃO</th><th></th></tr></thead><tbody id="contactRows"><tr><td colspan="4" class="empty">Nenhum contato carregado. Comece com uma sessão vazia e privada.</td></tr></tbody></table></div>
+      </section>
+      <div class="section-head message-head"><div><span class="overline">ETAPA 02</span><h2 id="mensagem">Preparar comunicado</h2><p>Personalize seu texto e confira antes de abrir o WhatsApp.</p></div></div>
+      <section class="columns"><div class="panel compose"><label for="template">Modelo de mensagem</label><select id="template"><option value="custom">Mensagem personalizada</option><option value="aviso">Aviso geral</option><option value="aula">Lembrete de aula</option><option value="evento">Convite para atividade</option></select><label for="message">Mensagem</label><textarea id="message" rows="7" maxlength="2000" placeholder="Escreva o comunicado aqui. Use {nome} para personalizar com a identificação do contato."></textarea><div class="composer-foot"><small id="charCount">0 / 2000 caracteres</small><span>Envio individual, com revisão manual</span></div></div><div class="panel preview"><div class="preview-head"><div><h3>Prévia do comunicado</h3><p>Visualização local</p></div><span class="pill">Rascunho</span></div><div class="preview-box"><div class="preview-bubble" id="previewText">Sua mensagem aparecerá aqui quando começar a escrever.</div><div class="preview-disclaimer">Não há histórico nem confirmação automática de entrega.</div></div></div></section>
+      <section class="panel actions"><div><h3>Abrir conversa individualmente</h3><p>É necessária uma ação manual para cada destinatário. O aplicativo não envia mensagens nem acessa seu WhatsApp.</p></div><div class="actions-controls"><label for="recipient">Selecionar contato autorizado</label><select id="recipient"><option value="">Nenhum contato disponível</option></select><button id="openWhatsApp" class="btn btn-primary" type="button" disabled>Abrir WhatsApp ↗</button></div></section>
+      <section class="privacy" id="privacidade"><div class="privacy-icon">⌑</div><div><h3>Privacidade por padrão</h3><p>Sem banco de dados, cookies, analytics, integração com WhatsApp Web, histórico de conversas, chamadas, envios ou informações dos alunos. Ao recarregar ou fechar esta página, os contatos e o rascunho desaparecem. Use somente dados autorizados e cumpra a LGPD.</p></div></section>
+      <footer>Casa da Inovação · Projeto demonstrativo para portfólio <span>Não afiliado à Meta ou ao WhatsApp.</span></footer>
+    </main>
+  </div>
+  <script src="app.js" defer></script>
+</body>
+</html>
